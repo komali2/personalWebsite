@@ -11,21 +11,21 @@ echo -e "${YELLOW}Starting Personal Website deployment process...${NC}"
 
 # Get FTP credentials from pass
 echo -e "${YELLOW}Retrieving FTP credentials from pass...${NC}"
-FTP_HOST=$(pass Bluehost/host)
-FTP_USER=$(pass Bluehost/user)
-FTP_PASS=$(pass Bluehost/password)
+FTP_HOST=$(pass calebjaycom/sshhost)
+FTP_USER=$(pass calebjaycom/sshusername)
+FTP_PASS=$(pass calebjaycom/sshpassword)
 PUBLIC_DIR="."
 
 if [ -z "$FTP_HOST" ] || [ -z "$FTP_USER" ] || [ -z "$FTP_PASS" ]; then
-    echo -e "${RED}Error: Could not retrieve complete FTP credentials from pass.${NC}"
-    echo "Please ensure you have entries for Bluehost/host, Bluehost/user, and Bluehost/password"
-    exit 1
+  echo -e "${RED}Error: Could not retrieve complete FTP credentials from pass.${NC}"
+  echo "Please ensure you have entries for Bluehost/host, Bluehost/user, and Bluehost/password"
+  exit 1
 fi
 
 # Create a temporary script for lftp
 LFTP_SCRIPT=$(mktemp)
 
-cat > "$LFTP_SCRIPT" << EOF
+cat >"$LFTP_SCRIPT" <<EOF
 # Set options
 set ftp:ssl-allow true
 set ssl:verify-certificate no
@@ -62,9 +62,9 @@ lftp -f "$LFTP_SCRIPT"
 
 # Check if upload was successful
 if [ $? -ne 0 ]; then
-    echo -e "${RED}Error: FTP upload failed.${NC}"
-    rm "$LFTP_SCRIPT"
-    exit 1
+  echo -e "${RED}Error: FTP upload failed.${NC}"
+  rm "$LFTP_SCRIPT"
+  exit 1
 fi
 
 # Clean up
