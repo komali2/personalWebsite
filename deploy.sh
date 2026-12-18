@@ -34,8 +34,7 @@ set net:timeout 10
 # Connect to the server over SFTP (port 22)
 open -u "$FTP_USER","$FTP_PASS" sftp://"$FTP_HOST"
 
-# NearlyFreeSpeech serves the site from ~/public
-cd public
+# SFTP login already lands in the web root (/home/public), so no cd is needed
 
 # Mirror the local directory to the remote server
 # -R: reverse mirror (upload)
